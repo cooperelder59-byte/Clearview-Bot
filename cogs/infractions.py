@@ -65,7 +65,7 @@ class InfractionView(discord.ui.LayoutView):
         children = [discord.ui.MediaGallery(discord.MediaGalleryItem(media=INFRACTION_HEADER_URL))]
 
         children.append(discord.ui.TextDisplay(
-            f"# Clearview Promotion {member.mention}\n"
+            f"# Clearview Infraction {member.mention}\n"
             f"Sadly, {member.mention}! You have been infracted because {reason}\n\n"
             f"-# Infracted by {infracted_by.mention}"
         ))
