@@ -1,7 +1,6 @@
 import asyncio
 import logging
 import os
-import sys
 
 import discord
 from discord.ext import commands
@@ -15,7 +14,6 @@ intents = discord.Intents.default()
 intents.members = True
 intents.message_content = True
 
-FORCE_SYNC = "--sync" in sys.argv
 
 class ClearviewBot(commands.Bot):
     def __init__(self):
@@ -33,14 +31,9 @@ class ClearviewBot(commands.Bot):
 
         log.info(f"Configured GUILD_ID: {config.GUILD_ID}")
 
-        if not FORCE_SYNC:
-            log.info("Skipping command sync (run with --sync to push command changes)")
-            return
-
-        # Only runs when you pass --sync. Wipes whatever's currently registered
-        # on Discord's side for this guild (or globally, if no guild is
-        # configured) so old/renamed commands like /sessions or /session-boost
-        # don't linger, then rebuilds fresh from what's loaded in ./cogs.
+        # Always sync on startup so old/renamed commands like /sessions or
+        # /session-boost don't linger, then rebuild fresh from what's
+        # loaded in ./cogs.
         if config.GUILD_ID:
             guild = discord.Object(id=config.GUILD_ID)
             self.tree.clear_commands(guild=guild)
@@ -68,10 +61,12 @@ class ClearviewBot(commands.Bot):
             activity=discord.Activity(type=discord.ActivityType.watching, name="Clearview RP")
         )
 
+
 async def main():
     bot = ClearviewBot()
     async with bot:
         await bot.start(config.DISCORD_TOKEN)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
